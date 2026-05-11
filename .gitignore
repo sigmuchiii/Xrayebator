@@ -5,3 +5,6 @@ AI_CONTEXT.md
 # бэкапы xrayebator
 xrayebator.backup_*
 
+# Windows build artifacts
+windows/xrayebator-windows/*.exe
+

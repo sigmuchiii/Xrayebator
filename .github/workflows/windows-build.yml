@@ -1,0 +1,38 @@
+name: Build Windows CLI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - windows-server-mvp
+    paths:
+      - "windows/xrayebator-windows/**"
+      - ".github/workflows/windows-build.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: windows/xrayebator-windows/go.mod
+
+      - name: Test
+        working-directory: windows/xrayebator-windows
+        run: go test ./...
+
+      - name: Build
+        working-directory: windows/xrayebator-windows
+        run: go build -trimpath -ldflags "-s -w" -o xrayebator-windows.exe .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xrayebator-windows-amd64
+          path: windows/xrayebator-windows/xrayebator-windows.exe

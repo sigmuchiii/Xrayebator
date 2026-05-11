@@ -150,6 +150,22 @@ PubkeyAuthentication yes - вход через ssh ключ
 
 > Также на ПК клиенте не забудь галочку напротив "Режим TUN", все должно работать как часы.
 
+### Windows Server MVP
+
+В репозитории добавлена экспериментальная Windows Server версия: [`windows/`](windows/).
+
+Она предназначена для установки Xray-core на Windows VPS: скачивает `xray.exe`, создает Windows Service, открывает порт в Windows Firewall и генерирует `vless://` ссылку для Happ / v2rayN / NekoBox.
+
+Быстрый пример на Windows VPS в PowerShell от администратора:
+
+```powershell
+.\xrayebator-windows.exe install
+.\xrayebator-windows.exe add --name happ --host 2.27.39.129 --port 443 --sni www.microsoft.com
+.\xrayebator-windows.exe link --name happ
+```
+
+TUN-проксирование включается на клиентском ПК в Happ. Windows VPS в этой схеме является сервером VLESS Reality.
+
 #### Linux
 - **Throne** — [GitHub](https://github.com/throneproj/Throne)
 - **v2raya** — [GitHub](https://github.com/v2rayA/v2rayA)
